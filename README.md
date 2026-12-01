@@ -41,6 +41,28 @@ is provably what was approved. That's friction if you want volume. It's the
 point if what you're publishing carries risk — a wrong claim under your
 brand, a regulated industry, anyone with a compliance reviewer in the loop.
 
+## How this compares
+
+This solves a narrower problem than general-purpose agent frameworks, so
+it's worth being explicit about what it isn't: not a graph-building library
+like LangGraph, not a role-playing multi-agent framework like CrewAI, and
+not a visual workflow builder like n8n. If what you need is a fully custom
+agentic application, a fast autonomous-team prototype, or a no-code
+integration canvas, those are the better tool. What this framework adds is
+a governance layer — stages, mandatory review gates, hash-locked approvals,
+an audit trail — for the specific case where what gets published carries
+real risk.
+
+| | Agent Pipeline Framework | LangGraph | CrewAI | n8n |
+| :--- | :--- | :--- | :--- | :--- |
+| **Primary focus** | Governed, auditable publishing pipelines | Stateful, cyclical agentic application graphs | Collaborative, role-playing autonomous teams | General-purpose visual workflow automation |
+| **Runtime** | Claude Code / Cowork automates the full dispatch; any other AI assistant (ChatGPT, Gemini, Codex) can run the same roles manually, one step at a time — no extra infra either way | Python/JS library — you host the app | Python framework — you host the app | Self-hosted server or managed cloud |
+| **State & storage** | Git-native — markdown stage folders, every transition a commit | In-memory or external checkpointer (Postgres/Redis) | Memory backends / SQLite / custom | Internal SQLite or Postgres |
+| **Review gates** | Mandatory two-gate (automated policy check + explicit human approval) on every item, no opt-out | Optional — coded manually via interrupts | Optional — `human_input=True` task flag | Optional — built manually with Wait/webhook nodes |
+| **Output integrity** | Hash-locked — re-verified against what was approved immediately before publish | Not built in | Not built in | Not built in |
+| **Audit trail** | Append-only decision log plus full git history | Requires external tracing (e.g. LangSmith) | Console logs / third-party observability | Execution history in its own UI/DB |
+| **Best fit when...** | Accuracy, compliance, and provable sign-off matter more than raw throughput | You're building a custom, general-purpose agentic application | You want a fast, autonomous multi-agent prototype | You're wiring APIs together visually with little code |
+
 ## The non-negotiables
 
 Four rules hold for every pipeline built on this framework, with no
